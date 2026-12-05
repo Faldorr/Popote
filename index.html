@@ -134,7 +134,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .xadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .xl{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);min-height:48px}
 .xl span{flex:1}
-.stk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.xl .ph{width:44px;height:44px;border-radius:10px}
+.stk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.stk .ph{width:44px;height:44px;border-radius:10px}
 .stk .nm{text-align:left;min-height:44px;display:flex;flex-direction:column;justify-content:center}
 .stk .nm b{font-weight:600}
 .stk .nm span{font-size:13px;color:var(--mute)}
@@ -202,15 +204,30 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .shh b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
 .pbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 4px}
 .pbar i{display:block;height:100%;background:var(--acc);transition:width .25s}
-.sit{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;min-height:60px;padding:8px 2px;border-top:1px solid var(--line)}
-.sit .cb{width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;grid-row:1/3;grid-column:1}
-.sit .cb svg{width:18px;height:18px;opacity:0}
-.sit b{font-weight:600;font-size:18px;line-height:1.2;grid-column:2;grid-row:1}
-.sit span{font-size:14px;color:var(--mute);grid-column:2;grid-row:2}
-.sit .p{grid-row:1/3;grid-column:3;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sit{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;min-height:76px;padding:8px 0;border-top:1px solid var(--line)}
+.sit .ph{width:60px;height:60px}
+.sb2{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:10px;align-items:center;width:100%;text-align:left;min-height:60px}
+.sb2 b{display:block;font-weight:600;font-size:18px;line-height:1.2}
+.sb2 .tx span{display:block;font-size:14px;color:var(--mute)}
+.sb2 .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sb2 .cb{width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center}
+.sb2 .cb svg{width:18px;height:18px;opacity:0}
 .sit.on .cb{background:var(--ok);border-color:var(--ok);color:#fff}
 .sit.on .cb svg{opacity:1}
 .sit.on b{text-decoration:line-through;color:var(--mute)}
+.sit.on .ph{opacity:.55}
+.ph{width:52px;height:52px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--soft);color:var(--mute);flex:none}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:22px;height:22px;opacity:.7}
+.cl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.cl b{display:block;font-weight:600}
+.cl .tx span{display:block;font-size:14px;color:var(--mute)}
+.cl .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl.done b{text-decoration:line-through;color:var(--mute)}
+.phbig{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:16px;background:var(--soft);margin:6px 0 4px}
+.phrow{display:flex;align-items:center;gap:12px;margin:8px 0 0}
+.ing .ti{width:28px;height:28px;border-radius:7px;object-fit:cover;vertical-align:middle;margin-right:8px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;left:-10px;top:0}
 .shf{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .shf .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
 .shf .in div{white-space:nowrap;font-weight:600}
@@ -242,6 +259,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <div class="dlg" id="dlg" hidden><div class="db"></div><div class="dp" role="alertdialog" aria-modal="true" aria-labelledby="dt"><h3 id="dt"></h3><div id="dm"></div><div class="row" id="da"></div></div></div>
 <div class="shopm" id="shop" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" accept="image/*" id="phin" class="vh" tabindex="-1" aria-hidden="true">
 
 <script>
 'use strict';
@@ -436,6 +454,27 @@ const IR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const IX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const IP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const IM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+const ICAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+
+/* ---------- Photos des produits : gardées sur ce téléphone, hors sauvegarde ---------- */
+const PH={};let PHK=null,DBP=null;
+const PHL='popote-ph:';
+function idb(){if(!DBP)DBP=new Promise((res,rej)=>{try{const r=indexedDB.open('popote',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});return DBP;}
+async function phLoad(){
+ try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(key&&key.startsWith(PHL))PH[key.slice(PHL.length)]=localStorage.getItem(key);}}catch(e){}
+ try{const db=await idb();await new Promise(res=>{const rq=db.transaction('ph','readonly').objectStore('ph').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){if(typeof c.value==='string'&&c.value.startsWith('data:image/'))PH[c.key]=c.value;c.continue();}else res();};rq.onerror=()=>res();});}catch(e){}}
+async function phPut(k,v){if(v)PH[k]=v;else delete PH[k];
+ try{const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction('ph','readwrite'),st=tx.objectStore('ph');if(v)st.put(v,k);else st.delete(k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});try{localStorage.removeItem(PHL+k);}catch(e){}}
+ catch(e){try{if(v)localStorage.setItem(PHL+k,v);else localStorage.removeItem(PHL+k);}catch(e2){toast("Plus de place pour les photos sur ce téléphone");}}}
+const phName=k=>{if(k.startsWith('x:')){const id=k.slice(2),x=[...S.extra.grosse,...S.extra.frais].find(y=>y.id===id);return x?x.n:'Article';}return I(k)?I(k).n:'Produit';};
+const th=(k,n)=>`<button class="ph" data-a="ph" data-k="${esc(k)}" aria-label="${PH[k]?'Voir la photo de ':'Prendre en photo : '}${esc(n)}">${PH[k]?`<img src="${PH[k]}" alt="">`:ICAM}</button>`;
+async function phFile(f){const k=PHK;if(!f||!k)return;
+ try{const url=URL.createObjectURL(f),img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  const m=600,sc=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.naturalWidth*sc));c.height=Math.max(1,Math.round(img.naturalHeight*sc));c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  await phPut(k,c.toDataURL('image/jpeg',.72));render();if(!$('#sheet').hidden){if(SHK===k)A.phv({k});else if(ST===k&&$('#sc [data-a=stok]'))A.sted({i:k});}toast('Photo ajoutée');}
+ catch(e){toast("Cette photo n'a pas pu être lue");}}
+let SHK=null;
 
 /* ---------- Écran Semaine ---------- */
 function dayStats(W){let k=0,p=0,c=0;for(let d=0;d<7;d++){for(const sl of SL){const r=R(W[d][sl]);if(r){k+=r.k;p+=r.pr;c+=cost(W[d][sl],d,sl);}}if(S.set.dessert&&R('dessert')){k+=R('dessert').k;p+=R('dessert').pr;c+=cost('dessert');}}return {k:k/7,p:p/7,c};}
@@ -473,7 +512,7 @@ function rWeek(){
 /* ---------- Écran Courses ---------- */
 function rList(){
  const k=U.lk,L=list(k),X=S.extra[k]||[],ck=S.checks[k]||{},tot=L.reduce((a,x)=>a+x.price,0),n=L.length+X.length,t=today(),ti=dIdx(t);
- const groups=RORD.map(r=>{const it=L.filter(x=>I(x.i).r===r);return it.length?`<h4 class="gh">${RAY[r]}</h4>${it.map(x=>`<div class="li${ck[x.i]?' done':''}"><b>${esc(I(x.i).n)}</b><span class="p">${eur(x.price)}</span><span class="s">${esc(packTxt(x))} · il en faut ${qty(x.i,x.q)}${x.have>0?`, tu en as ${qty(x.i,x.have)}`:''}</span></div>`).join('')}`:'';}).join('');
+ const groups=RORD.map(r=>{const it=L.filter(x=>I(x.i).r===r);return it.length?`<h4 class="gh">${RAY[r]}</h4>${it.map(x=>`<div class="cl${ck[x.i]?' done':''}">${th(x.i,I(x.i).n)}<div class="tx"><b>${esc(I(x.i).n)}</b><span>${esc(packTxt(x))} · il en faut ${qty(x.i,x.q)}${x.have>0?`, tu en as ${qty(x.i,x.have)}`:''}</span></div><span class="p">${eur(x.price)}</span></div>`).join('')}`:'';}).join('');
  const sub=k==='frais'?`<div class="seg" role="group" aria-label="Quelle semaine"><button data-a="fw" data-v="this" aria-pressed="${U.fw==='this'}">D'ici dimanche (${7-ti} j)</button><button data-a="fw" data-v="next" aria-pressed="${U.fw==='next'}">Semaine prochaine</button></div>`
   :`<div class="seg" role="group" aria-label="Pour combien de semaines">${[3,4,5].map(w=>`<button data-a="weeks" data-v="${w}" aria-pressed="${S.set.weeks===w}">${w} semaines</button>`).join('')}</div>`;
  const expl=k==='frais'?'Le frais de tes menus (œufs, skyr, fruits, pain…), moins ce que tu as déjà.':`Tout ce qui se garde pour ${S.set.weeks} semaines de menus à partir d'aujourd'hui, moins ton stock. Les semaines pas encore prévues suivent ta semaine type.`;
@@ -484,7 +523,7 @@ function rList(){
   <button class="big" data-a="shop" ${n?'':'disabled'}>${ICK} Je suis au magasin</button></section>
  ${L.length?groups:`<div class="empty"><b>Rien à acheter</b>Ton stock couvre tous les repas prévus.</div>`}
  <h4 class="gh">À ajouter toi-même</h4>
- ${X.map(x=>`<div class="xl"><span>${esc(x.n)}${x.rec?' <span class="chip">à chaque fois</span>':''}</span><button class="ib" data-a="xdel" data-id="${esc(x.id)}" aria-label="Retirer ${esc(x.n)}">${IX}</button></div>`).join('')}
+ ${X.map(x=>`<div class="xl">${th('x:'+x.id,x.n)}<span>${esc(x.n)}${x.rec?' <span class="chip">à chaque fois</span>':''}</span><button class="ib" data-a="xdel" data-id="${esc(x.id)}" aria-label="Retirer ${esc(x.n)}">${IX}</button></div>`).join('')}
  <form class="xadd" id="xf" style="margin-top:8px"><input id="xn" maxlength="50" placeholder="Ex. papier toilette, épices…" aria-label="Article à ajouter" enterkeyhint="done"><button class="btn solid" type="submit">Ajouter</button></form>
  <label class="sw sm"><span>Le remettre à chaque fois</span><input type="checkbox" id="xr"></label>`;
 }
@@ -492,7 +531,7 @@ function rShop(){
  const k=U.lk,L=list(k),X=S.extra[k]||[],ck=S.checks[k]||{};
  const items=L.map(x=>({key:x.i,n:I(x.i).n,sub:packTxt(x),p:x.price,r:I(x.i).r})).concat(X.map(x=>({key:'x:'+x.id,n:x.n,sub:'',p:0,r:'autre'})));
  const done=items.filter(x=>ck[x.key]),todo=items.filter(x=>!ck[x.key]),left=todo.reduce((a,x)=>a+x.p,0);
- const row=x=>`<button class="sit${ck[x.key]?' on':''}" data-a="ck" data-k="${esc(x.key)}" aria-pressed="${!!ck[x.key]}"><span class="cb">${ICK}</span><b>${esc(x.n)}</b>${x.sub?`<span>${esc(x.sub)}</span>`:''}<span class="p">${x.p?eur(x.p):''}</span></button>`;
+ const row=x=>`<div class="sit${ck[x.key]?' on':''}">${th(x.key,x.n)}<button class="sb2" data-a="ck" data-k="${esc(x.key)}" aria-pressed="${!!ck[x.key]}"><span class="tx"><b>${esc(x.n)}</b>${x.sub?`<span>${esc(x.sub)}</span>`:''}</span><span class="p">${x.p?eur(x.p):''}</span><span class="cb">${ICK}</span></button></div>`;
  $('#shop').innerHTML=`<div class="si"><div class="shh"><button class="ib" data-a="shopx" aria-label="Fermer le mode magasin">${IX}</button><div><b>${LKN[k]}</b><span class="k">${done.length} sur ${items.length} dans le caddie</span></div></div>
  <div class="pbar"><i style="width:${items.length?done.length/items.length*100:0}%"></i></div>
  ${RORD.map(r=>{const it=todo.filter(x=>x.r===r);return it.length?`<h4 class="gh">${RAY[r]}</h4>${it.map(row).join('')}`:'';}).join('')}
@@ -508,7 +547,7 @@ function rStock(){
  const body=PORD.map(p=>{const it=ids.filter(i=>WHERE[I(i).r]===p).sort((a,b)=>((S.stock[b]||0)>0)-((S.stock[a]||0)>0)||I(a).n.localeCompare(I(b).n,'fr'));
   return `<h4 class="gh">${PLACE[p]}</h4>${it.map(i=>{const g=I(i),q=S.stock[i]||0,nd=need[i]||0,sh=S.stockOn&&nd>q+1e-6;if(sh)short++;
    const por=g.u==='g'&&g.s>=50&&q>0?` · ≈ ${Math.floor(q/g.s+1e-9)} portion${q/g.s>=2?'s':''}`:'';
-   return `<div class="stk${q>0?'':' z'}"><button class="nm" data-a="sted" data-i="${i}"><b>${esc(g.n)}</b><span>${q>0?qty(i,q)+por:'Rien'}${sh?` · <span class="w">manque ${qty(i,nd-q)} d'ici dimanche</span>`:''}</span></button><div class="qc"><button class="ib" data-a="st" data-i="${i}" data-d="-1" aria-label="Moins de ${esc(g.n)}">${IM}</button><button class="ib" data-a="st" data-i="${i}" data-d="1" aria-label="Plus de ${esc(g.n)}">${IP}</button></div></div>`;}).join('')}`;}).join('');
+   return `<div class="stk${q>0?'':' z'}">${th(i,g.n)}<button class="nm" data-a="sted" data-i="${i}"><b>${esc(g.n)}</b><span>${q>0?qty(i,q)+por:'Rien'}${sh?` · <span class="w">manque ${qty(i,nd-q)} d'ici dimanche</span>`:''}</span></button><div class="qc"><button class="ib" data-a="st" data-i="${i}" data-d="-1" aria-label="Moins de ${esc(g.n)}">${IM}</button><button class="ib" data-a="st" data-i="${i}" data-d="1" aria-label="Plus de ${esc(g.n)}">${IP}</button></div></div>`;}).join('')}`;}).join('');
  return `<h2>Stock</h2>
  <section class="card">${S.stockOn?`<p style="margin:0"><b>${short?`${short} produit${short>1?'s vont':' va'} manquer d'ici dimanche.`:'Tu as tout ce qu\'il faut jusqu\'à dimanche.'}</b></p>`:'<p style="margin:0"><b>Ton stock est vide pour l\'instant.</b></p>'}
  <p class="k" style="margin:6px 0 0">Le stock baisse tout seul chaque soir avec les plats prévus, et monte quand tu termines une course. Si tu as mangé autre chose, change le plat dans la semaine avant la fin de la journée. Les + et − avancent d'une portion ; touche un produit pour taper la quantité exacte.</p></section>
@@ -577,7 +616,7 @@ function pickSheet(wk,d,sl){
 let PK=null;
 function recSheet(id){const r=R(id);if(!r)return;const st=S.stockOn?S.stock:null,cust=!!S.recipes[id],orig=!!BR[id];
  sheet(`<h2 id="sht">${esc(r.n)}</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${CAT[r.c]}</span>${r.k?`<span class="chip">${r.k} kcal</span><span class="chip">${r.pr} g de protéines</span>`:''}<span class="chip">≈ ${eur(cost(id))}</span>${sportOk(r)?'<span class="chip sp">Après le sport</span>':''}</div>
- ${r.ing.length?`<h3 style="margin-top:16px">Pour une portion</h3><ul class="ing">${r.ing.filter(x=>I(x[0])).map(([i,q])=>{const no=st&&(st[i]||0)<q;return `<li class="${no?'no':''}"><span>${esc(I(i).n)}${no?' · pas en stock':''}</span><span>${qty(i,q)}</span></li>`;}).join('')}</ul>`:''}
+ ${r.ing.length?`<h3 style="margin-top:16px">Pour une portion</h3><ul class="ing">${r.ing.filter(x=>I(x[0])).map(([i,q])=>{const no=st&&(st[i]||0)<q;return `<li class="${no?'no':''}"><span>${PH[i]?`<img class="ti" src="${PH[i]}" alt="">`:''}${esc(I(i).n)}${no?' · pas en stock':''}</span><span>${qty(i,q)}</span></li>`;}).join('')}</ul>`:''}
  ${S.set.boost&&r.c==='r'&&r.ing.some(([i])=>I(i)&&I(i).ro==='f')?'<p class="k">Les jours de sport, prends 30 % de féculents en plus : la liste de courses en tient compte.</p>':''}
  ${r.st?`<h3 style="margin-top:14px">Comment faire</h3><p style="margin:0">${esc(r.st)}</p>`:''}
  <div class="row"><button class="btn" data-a="edit" data-r="${esc(id)}">Modifier</button>${cust&&orig?`<button class="btn" data-a="orig" data-r="${esc(id)}">Revenir à l'original</button>`:''}<button class="btn danger" data-a="del" data-r="${esc(id)}">${orig?'Masquer':'Supprimer'}</button></div>`);}
@@ -606,7 +645,7 @@ function setSheet(){const s=S.set;
  ${DAYS.map((d,i)=>`<div class="sw"><label for="sp${i}">${d}</label><select id="sp${i}" data-set="sp${i}" style="width:auto;min-width:160px">${Object.entries(SP).map(([k,n])=>`<option value="${k}"${s.sport[i]===k?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}
  <label class="sw"><span>30 % de féculents en plus les jours de sport</span><input type="checkbox" data-set="boost"${s.boost?' checked':''}></label>
  <label class="sw"><span>Dessert du soir chaque jour (${esc(R('dessert')?.n||'masqué')})</span><input type="checkbox" data-set="dessert"${s.dessert?' checked':''}></label>
- <h3 style="margin-top:18px">Mes données</h3><p class="k" style="margin:0">Tout est gardé sur ce téléphone. Copie-les de temps en temps dans une note : ça te fait une sauvegarde, et tu peux les coller dans Claude pour qu'on ajuste tes menus.</p>
+ <h3 style="margin-top:18px">Mes données</h3><p class="k" style="margin:0">Tout est gardé sur ce téléphone. Copie-les de temps en temps dans une note : ça te fait une sauvegarde, et tu peux les coller dans Claude pour qu'on ajuste tes menus. Les photos des produits restent sur le téléphone et ne sont pas dans cette copie.</p>
  <div class="row"><button class="btn" data-a="copy">Copier mes données</button></div>
  <details style="margin-top:8px"><summary>Restaurer une sauvegarde</summary><label class="lab" for="imp">Colle ici des données copiées depuis Popote</label><textarea id="imp" rows="4"></textarea><div class="row"><button class="btn" data-a="imp">Restaurer</button></div></details>
  <div class="row" style="margin-top:20px"><button class="btn danger" data-a="reset">Tout effacer</button></div>`);}
@@ -630,7 +669,7 @@ const A={
   sheet(`<h2 id="sht">Pour ${sl==='m'?'ce matin':sl==='mi'?'ce midi':sl==='c'?'ta collation':'ce soir'}</h2><p class="k" style="margin:0">${S.stockOn?'Choisis avec ce que tu as en stock':'Les plats qui collent le mieux à ta journée'}${isSp(d)&&sl!=='m'&&sl!=='c'?', après ta séance':''}.</p><ul class="pk">${rk.map(x=>{const r=R(x.id);return `<li><button data-a="pick" data-r="${esc(x.id)}">${plate(x.id)}<b>${esc(r.n)}</b><span>${r.k?`${r.k} kcal · ${r.pr} g prot.`:''}</span><span class="cs">${S.stockOn&&r.ing.length?(x.cv>=1?'<span class="chip ok">Tout en stock</span>':`<span class="chip no">Il manque ${esc(names(mi(x.id,d,sl).filter(([i,q])=>(S.stock[i]||0)<q).map(y=>y[0])))}</span>`):''}${isSp(d)&&sportOk(r)&&sl!=='m'?'<span class="chip sp">Après le sport</span>':''}</span></button></li>`;}).join('')}</ul><p class="k">Touche un plat pour le mettre ${sl==='m'?'au matin':sl==='mi'?'au midi':sl==='c'?'en collation':'au soir'} d'aujourd'hui.</p><div class="row"><button class="btn" data-a="what">Autres idées</button></div>`);},
  rec:x=>recSheet(x.r),
  lk:x=>{U.lk=x.v;render();},fw:x=>{U.fw=x.v;render();},weeks:x=>{S.set.weeks=+x.v;save();render();},
- xdel:x=>{S.extra[U.lk]=S.extra[U.lk].filter(y=>y.id!==x.id);save();render();},
+ xdel:x=>{S.extra[U.lk]=S.extra[U.lk].filter(y=>y.id!==x.id);phPut('x:'+x.id,null);save();render();},
  shop:()=>{SHOP=true;rShop();$('#shop').hidden=false;document.body.classList.add('lock');wake(true);},
  shopx:()=>{SHOP=false;$('#shop').hidden=true;document.body.classList.remove('lock');wake(false);render();},
  ck:x=>{const c=S.checks[U.lk];if(c[x.k])delete c[x.k];else c[x.k]=true;save();rShop();},
@@ -640,7 +679,7 @@ const A={
  shopok:()=>{const a=num($('#tkf2').value);if(!(a>=0)){toast('Montant pas lisible');return;}finish(a);},
  shopnt:()=>finish(null),
  st:x=>{const g=I(x.i),q=S.stock[x.i]||0;S.stock[x.i]=Math.max(0,Math.round((q+ +x.d*g.s)*100)/100);S.stockOn=true;save();render();},
- sted:x=>{const g=I(x.i);ST=x.i;sheet(`<h2 id="sht">${esc(g.n)}</h2><p class="k" style="margin:0">Paquet habituel : ${esc(g.pl)}, ≈ ${eur(g.pp)}</p><label class="lab" for="stq">Ce que tu as (${({g:'en grammes',pc:'en pièces',tr:'en tranches',cc:'en cuillères à café',cs:'en cuillères à soupe'})[g.u]})</label><input id="stq" inputmode="decimal" value="${fr(S.stock[x.i]||0,2)}"><div class="row"><button class="btn" data-a="stpk">+ 1 ${esc(g.pl)}</button><button class="btn" data-a="st0">Il n'y en a plus</button></div><button class="big" data-a="stok" style="margin-top:14px">Enregistrer</button>`);},
+ sted:x=>{const g=I(x.i);ST=x.i;sheet(`<h2 id="sht">${esc(g.n)}</h2><div class="phrow">${th(x.i,g.n)}<p class="k" style="margin:0">Paquet habituel : ${esc(g.pl)}, ≈ ${eur(g.pp)}<br>${PH[x.i]?'Touche la photo pour la voir ou la changer.':'Touche l\'appareil photo pour prendre ton produit en photo.'}</p></div><label class="lab" for="stq">Ce que tu as (${({g:'en grammes',pc:'en pièces',tr:'en tranches',cc:'en cuillères à café',cs:'en cuillères à soupe'})[g.u]})</label><input id="stq" inputmode="decimal" value="${fr(S.stock[x.i]||0,2)}"><div class="row"><button class="btn" data-a="stpk">+ 1 ${esc(g.pl)}</button><button class="btn" data-a="st0">Il n'y en a plus</button></div><button class="big" data-a="stok" style="margin-top:14px">Enregistrer</button>`);},
  stpk:()=>{const g=I(ST),e=$('#stq');e.value=fr((num(e.value)||0)+g.p,2);},
  st0:()=>{$('#stq').value='0';},
  stok:()=>{const v=num($('#stq').value);if(!(v>=0)){toast('Quantité pas lisible');return;}S.stock[ST]=v;S.stockOn=true;save();close();render();toast('Stock mis à jour');},
@@ -668,12 +707,17 @@ const A={
  imp:()=>{let o;try{o=JSON.parse($('#imp').value);}catch(e){toast('Ces données ne sont pas lisibles');return;}if(!o||o.app!=='popote'){toast('Ces données ne viennent pas de Popote');return;}IMP=norm(o);dialog('Restaurer cette sauvegarde ?',`<p class="mute" style="margin:0">${Object.keys(IMP.plans).length} semaine(s) prévue(s), ${IMP.tickets.length} ticket(s), ton stock et tes plats. Tes données actuelles seront remplacées.</p>`,[['Restaurer','impok','solid'],['Annuler','close']]);},
  impok:()=>{S=IMP;IMP=null;consume();save();close();render();toast('Sauvegarde restaurée');},
  reset:()=>dialog('Tout effacer ?','<p class="mute" style="margin:0">Menus, stock, tickets et plats ajoutés. Copie tes données avant si tu veux les garder.</p>',[['Tout effacer','resetok','danger'],['Annuler','close']]),
- resetok:()=>{S=DEF();save();close();U.tab='sem';render();},
+ resetok:()=>{S=DEF();save();for(const k of Object.keys(PH))phPut(k,null);close();U.tab='sem';render();},
+ ph:x=>{if(PH[x.k])A.phv(x);else A.phtake(x);},
+ phv:x=>{const k=x.k,n=phName(k);SHK=k;sheet(`<h2 id="sht">${esc(n)}</h2>${PH[k]?`<img class="phbig" src="${PH[k]}" alt="Photo de ${esc(n)}">`:'<p class="k">Pas encore de photo.</p>'}<div class="row"><button class="btn solid" data-a="phtake" data-k="${esc(k)}">${ICAM} ${PH[k]?'Changer la photo':'Prendre une photo'}</button>${PH[k]?`<button class="btn danger" data-a="phdel" data-k="${esc(k)}">Supprimer la photo</button>`:''}</div><p class="k">La photo reste dans Popote, même si tu la supprimes de ta galerie.</p>`);},
+ phtake:x=>{PHK=x.k;SHK=$('#sheet').hidden?null:SHK;const f=$('#phin');f.value='';f.click();},
+ phdel:async x=>{await phPut(x.k,null);close();render();toast('Photo supprimée');},
  close:()=>close()
 };
 let ST=null,DEL=null,TKD=null;
 function finish(a){const k=U.lk,L=list(k),c=S.checks[k];let n=0;
  for(const x of L)if(c[x.i]){S.stock[x.i]=(S.stock[x.i]||0)+x.packs*I(x.i).p;n++;}
+ for(const x of S.extra[k])if(c['x:'+x.id]&&!x.rec)phPut('x:'+x.id,null);
  S.extra[k]=S.extra[k].filter(x=>!c['x:'+x.id]||x.rec);S.checks[k]={};S.stockOn=true;
  if(a!=null&&a>0)S.tickets.push({id:'t'+Date.now().toString(36),d:today(),a:Math.round(a*100)/100,k});
  save();close();A.shopx();toast(`${n} produit${n>1?'s':''} rangé${n>1?'s':''} dans le stock`);}
@@ -694,7 +738,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden||!$('#sheet').hidden)close();else if(SHOP)A.shopx();}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const ch=consume();if(ch||U.wk<mon(today())&&U.tab==='sem')U.wk=mon(today());render();if(SHOP)wake(true);}});
 
-load();consume();render();
+document.getElementById('phin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)phFile(f);});
+load();consume();render();phLoad().then(()=>{if(Object.keys(PH).length)render();});
 try{if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 }
 </script>
